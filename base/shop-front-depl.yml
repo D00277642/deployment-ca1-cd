@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-front-svc
+spec:
+  selector:
+    matchLabels:
+      app: shop-front-svc
+  template:
+    metadata:
+      labels:
+        app: shop-front-svc
+    spec:
+      containers:
+        - name: shop-front-svc
+          image: shop-front
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+          ports:
+            - containerPort: 5000

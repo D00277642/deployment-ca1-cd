@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-db-depl
+spec:
+  selector:
+    matchLabels:
+      app: catalog-db-depl
+  template:
+    metadata:
+      labels:
+        app: catalog-db-depl
+    spec:
+      containers:
+        - name: catalog-db
+          image: redis:7
+          resources:
+            limits:
+              memory: "128Mi"
+              cpu: "500m"
+          ports:
+            - containerPort: 6379
